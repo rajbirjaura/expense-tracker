@@ -6,6 +6,8 @@ export default function Budget() {
   const [input, setInput] = useState("");
   const [totalSpent, setTotalSpent] = useState(0);
 
+  const user = JSON.parse(localStorage.getItem("user"));
+  const budgetKey = user?._id ? `budget_${user._id}` : "budget";
   const fetchExpenses = async () => {
     const res = await api.get("/api/expenses");
 
@@ -19,7 +21,8 @@ export default function Budget() {
 
   useEffect(() => {
     fetchExpenses();
-    const savedBudget = localStorage.getItem("budget");
+   
+    const savedBudget = localStorage.getItem(budgetKey);
     if (savedBudget) setBudget(Number(savedBudget));
   }, []);
 
@@ -28,7 +31,7 @@ export default function Budget() {
     if (!value) return;
 
     setBudget(value);
-    localStorage.setItem("budget", value);
+    localStorage.setItem(budgetKey, value);
     setInput("");
   };
 
